@@ -1,11 +1,17 @@
 <script setup></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <h1>Calculator Game</h1>
+  <div id="question">
+
+  </div>
+  <div id="answer">
+    <form>
+      <label for="player_ans">Answer: </label>
+      <input type="number" id="player_ans" name="player_ans">
+      <button>OK</button>
+    </form>
+  </div>
 </template>
 
 <style scoped></style>
