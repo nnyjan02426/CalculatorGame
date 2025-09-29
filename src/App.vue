@@ -26,6 +26,12 @@ function nextQuestion() {
   question_id.value++;
   showResult.value = false;
 }
+
+function newGame() {
+  question_id.value = 1;
+  score.value = 0;
+  showScore.value = false;
+}
 </script>
 
 <template>
@@ -33,6 +39,7 @@ function nextQuestion() {
   <div id="score" v-if="showScore">
     <p>Congratulations! You've finished the game!</p>
     <p>Score: {{ score }} points</p>
+    <button @click="newGame">New Game?</button>
   </div>
   <div v-else>
     <p>Question {{ question_id }}: </p>
@@ -40,13 +47,13 @@ function nextQuestion() {
 
     <div id="answer">
       <input type="number" id="player_ans" v-model="player_ans" placeholder="answer">
-      <button @click="getResult">OK</button>
+      <button v-if="!showResult" @click="getResult">OK</button>
+      <button v-else @click="nextQuestion">Next</button>
     </div>
 
     <div id="result" v-if="showResult">
       <p v-if="isCorrect">Your answer is correct!</p>
       <p v-else>You've answered wrong, the correct result is {{ correct_ans }}</p>
-      <button @click="nextQuestion">Next</button>
     </div>
     <p v-else>Click on the button to check your answer</p>
   </div>
